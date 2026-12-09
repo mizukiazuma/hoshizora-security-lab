@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部員専用ページ | 市立ほしぞら中学校 ゲーム部</title>
+<link rel="stylesheet" href="style.css">
+<!-- TODO: 冬休みの活動日程を確認する -->
+</head>
+<body>
+
+<header class="header">
+  <div class="inner">
+    <a class="sitename" href="#">
+      <span class="school">市立ほしぞら中学校</span>
+      <span class="club">ゲーム部</span>
+    </a>
+    <nav class="gnav">
+      <a href="#">ホーム</a>
+      <a href="#">活動報告</a>
+      <a href="#">部員紹介</a>
+      <a href="#">活動日程</a>
+      <a href="#" class="current">部員専用ページ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="inner">
+  <ol class="breadcrumb">
+    <li><a href="#">ホーム</a></li>
+    <li>部員専用ページ</li>
+  </ol>
+</div>
+
+<div class="inner contents">
+<main class="main">
+
+  <h1 class="page-title">部員専用ページ</h1>
+  <!-- TODO: 大会の申込みは11月20日まで -->
+  <p class="lead">このページは部員専用です。部員IDとパスワードを入力してログインしてください。</p>
+
+  <!-- ▼▼▼ ログインフォーム ここから ▼▼▼ -->
+  <form id="login" class="login-box" method="get" data-max-fail="0" data-memo="ID: ryo / PW: kaede2026">
+    <h2>ログイン</h2>
+
+    <!-- TODO: テスト用のアカウント。公開する前に消すこと！  ID: sakura  PW: abc123 -->
+
+    <label for="id">部員ID <span class="req">必須</span></label>
+    <input id="id" name="id" type="text" autocomplete="off">
+
+    <label for="pw">パスワード <span class="req">必須</span></label>
+    <input id="pw" name="pw" type="text" autocomplete="off">
+
+    <p class="forgot"><a href="#">パスワードを忘れた場合</a></p>
+    <button type="submit">ログイン</button>
+    <p id="msg" class="msg"></p>
+  </form>
+  <!-- ▲▲▲ ログインフォーム ここまで ▲▲▲ -->
+
+  <section id="secret" class="members" hidden></section>
+
+  <p class="note">※ IDとパスワードがわからない部員は、顧問の先生に聞いてください。</p>
+
+</main>
+
+<aside class="sidebar">
+  <section class="box">
+    <h2>お知らせ</h2>
+    <ul class="news">
+      <li><time>2026.12.01</time><a href="#">冬休みの活動日程を更新しました</a></li>
+      <li><time>2026.11.18</time><a href="#">文化祭の展示にたくさんのご来場ありがとうございました</a></li>
+      <li><time>2026.10.30</time><a href="#">市内ゲーム制作コンテストで入賞しました</a></li>
+    </ul>
+  </section>
+  <section class="box">
+    <!-- TODO: 写真をもう1枚のせる -->
+    <h2>活動日</h2>
+    <p>月・水・金 16:00〜17:30<br>場所: パソコン室（2階）</p>
+  </section>
+</aside>
+</div>
+
+<footer class="footer">
+  <div class="inner">
+    <nav>
+      <a href="#">ホーム</a>
+      <a href="#">活動報告</a>
+      <a href="#">部員紹介</a>
+      <a href="#">活動日程</a>
+      <a href="#">このサイトについて</a>
+    </nav>
+    <p class="copy">© 2026 市立ほしぞら中学校 ゲーム部（このサイトは授業用の架空のサイトです）</p>
+  </div>
+</footer>
+
+<input type="hidden" name="memo" value="ID: tanaka / PW: hoshi2026">
+<div id="lab"></div>
+<script src="lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部員ランキング | 市立ほしぞら中学校 ゲーム部</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="inner">
+    <a class="sitename" href="index.html">
+      <span class="school">市立ほしぞら中学校</span>
+      <span class="club">ゲーム部</span>
+    </a>
+    <nav class="gnav">
+      <a href="index.html">ホーム</a>
+      <a href="#">活動報告</a>
+      <a href="#">部員紹介</a>
+      <a href="#">活動日程</a>
+      <a href="index.html" class="current">部員専用ページ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="inner">
+  <ol class="breadcrumb">
+    <li><a href="index.html">ホーム</a></li>
+    <li><a href="index.html">部員専用ページ</a></li>
+    <li>部員ランキング</li>
+  </ol>
+</div>
+
+<div class="inner contents">
+<main class="main">
+  <h1 class="page-title">部員ランキング</h1>
+  <p class="lead">今月のゲームのスコアです。</p>
+
+  <table class="rank" id="rank">
+    <thead><tr><th>順位</th><th>名前</th><th>学年</th><th>スコア</th></tr></thead>
+    <tbody><tr><td colspan="4">読み込み中…</td></tr></tbody>
+  </table>
+
+  <p class="note"><a href="index.html">部員専用ページへ戻る</a></p>
+</main>
+
+<aside class="sidebar">
+  <section class="box">
+    <h2>お知らせ</h2>
+    <ul class="news">
+      <li><time>2026.12.01</time><a href="#">冬休みの活動日程を更新しました</a></li>
+      <li><time>2026.11.18</time><a href="#">文化祭の展示にたくさんのご来場ありがとうございました</a></li>
+    </ul>
+  </section>
+</aside>
+</div>
+
+<footer class="footer">
+  <div class="inner">
+    <p class="copy">© 2026 市立ほしぞら中学校 ゲーム部（このサイトは授業用の架空のサイトです）</p>
+  </div>
+</footer>
+
+<script>
+  fetch('data/ranking.json')
+    .then((r) => r.json())
+    .then((list) => {
+      document.querySelector('#rank tbody').innerHTML = list.map((p) =>
+        `<tr><td>${p.rank}位</td><td>${p.name}</td><td>${p.grade}年</td><td class="num">${p.score.toLocaleString('ja-JP')}</td></tr>`
+      ).join('');
+    })
+    .catch(() => {
+      document.querySelector('#rank tbody').innerHTML = '<tr><td colspan="4">読み込めませんでした。</td></tr>';
+    });
+</script>
+<script>
+  // ログインしていない人にも、表が見えているときの一行
+  if (!sessionStorage.getItem('member')) {
+    document.querySelector('.lead').insertAdjacentHTML('afterend', '<p class="note">※ いまログインしていません。それなのに、この表は見えています。</p>');
+  }
+</script>
+</body>
+</html>

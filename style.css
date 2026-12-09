@@ -1,0 +1,155 @@
+/* =========================================================
+   市立ほしぞら中学校 ゲーム部（授業用の架空サイト）
+   ========================================================= */
+:root {
+  --main: #1e5a96;      /* 学校サイトでよくある紺〜青 */
+  --main-dark: #164673;
+  --text: #333;
+  --sub: #666;
+  --line: #d9d9d9;
+  --bg-gray: #f4f5f7;
+  --link: #1a5fb4;
+  --red: #c4262e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body > * { min-width: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--text);
+  background: #fff;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+a { color: var(--link); }
+a:hover { text-decoration: none; }
+.inner { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- ヘッダー ---------- */
+.header { border-top: 4px solid var(--main); border-bottom: 1px solid var(--line); }
+.header .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 16px; padding-bottom: 0; }
+.sitename { display: flex; flex-direction: column; color: var(--text); text-decoration: none; line-height: 1.3; padding-bottom: 12px; }
+.sitename .school { font-size: 13px; color: var(--sub); }
+.sitename .club { font-size: 26px; font-weight: bold; color: var(--main); letter-spacing: .05em; }
+.gnav { display: flex; flex-wrap: wrap; align-self: flex-end; }
+.gnav a {
+  display: block; padding: 10px 16px 12px; font-size: 15px;
+  color: var(--text); text-decoration: none; border-bottom: 3px solid transparent;
+}
+.gnav a:hover { color: var(--main); }
+.gnav a.current { color: var(--main); font-weight: bold; border-bottom-color: var(--main); }
+
+/* ---------- パンくず ---------- */
+.breadcrumb { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 10px 0; font-size: 13px; color: var(--sub); }
+.breadcrumb li + li::before { content: ">"; margin: 0 8px; color: #aaa; }
+
+/* ---------- 2カラム ---------- */
+.contents { display: grid; gap: 40px; padding-top: 10px; padding-bottom: 60px; }
+@media (min-width: 860px) { .contents { grid-template-columns: minmax(0, 1fr) 260px; } }
+
+.page-title { font-size: 26px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--main); }
+.lead { margin: 0 0 24px; }
+.note { font-size: 14px; color: var(--sub); margin-top: 20px; }
+
+/* ---------- ログインフォーム ---------- */
+.login-box { max-width: 440px; background: var(--bg-gray); border: 1px solid var(--line); border-radius: 4px; padding: 24px 28px 20px; }
+.login-box h2 { font-size: 18px; margin: 0 0 8px; }
+.login-box label { display: block; font-weight: bold; font-size: 14px; margin: 14px 0 4px; }
+.req { display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 11px; line-height: 18px; font-weight: normal; color: #fff; background: var(--red); border-radius: 2px; vertical-align: 1px; }
+.login-box input {
+  width: 100%; height: 44px; padding: 0 12px; font-size: 16px; font-family: inherit;
+  border: 1px solid #aaa; border-radius: 4px; background: #fff;
+}
+.login-box input:focus { outline: 2px solid #8bb5e0; border-color: var(--main); }
+.forgot { margin: 8px 0 0; font-size: 13px; }
+.login-box button, #logout {
+  display: block; width: 100%; height: 46px; margin-top: 16px; font-size: 16px; font-weight: bold; font-family: inherit;
+  color: #fff; background: var(--main); border: 0; border-radius: 4px; cursor: pointer;
+}
+.login-box button:hover, #logout:hover { background: var(--main-dark); }
+.msg { margin: 10px 0 0; font-size: 14px; color: var(--red); }
+.msg:empty { display: none; }
+
+/* ---------- ログイン後 ---------- */
+.welcome { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; background: var(--bg-gray); border: 1px solid var(--line); border-radius: 4px; font-size: 14px; }
+#logout { width: auto; height: 34px; margin: 0; padding: 0 16px; font-size: 14px; font-weight: normal; background: #fff; color: var(--text); border: 1px solid #aaa; }
+#logout:hover { background: #eee; }
+.sec-title { font-size: 18px; margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid var(--main); line-height: 1.4; }
+.info { width: 100%; border-collapse: collapse; font-size: 15px; }
+.info th, .info td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+.info th { width: 34%; background: var(--bg-gray); font-weight: bold; }
+
+/* ---------- サイドバー ---------- */
+.box { margin-bottom: 28px; }
+.box h2 { font-size: 15px; margin: 0; padding: 6px 12px; color: #fff; background: var(--main); }
+.box p { margin: 10px 2px; font-size: 14px; }
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { padding: 10px 2px; border-bottom: 1px dotted #bbb; font-size: 14px; line-height: 1.6; }
+.news time { display: block; font-size: 12px; color: var(--sub); }
+
+/* ---------- フッター ---------- */
+.footer { margin-top: auto; background: #3a3f45; color: #ddd; font-size: 13px; padding: 24px 0 18px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer a { color: #fff; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.copy { margin: 14px 0 0; color: #aaa; font-size: 12px; }
+
+
+/* =========================================================
+   演習モード（サイトとは別物の道具。画面のいちばん上に出す）
+   ========================================================= */
+#lab { order: -1; width: 100%; min-width: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 14px; line-height: 1.6; }
+.lab-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+  min-height: 40px; padding: 6px 16px; background: #1d2327; color: #f0f0f1;
+}
+.lab-name { font-weight: bold; padding-right: 18px; border-right: 1px solid #50575e; }
+.lab-score b { font-size: 16px; margin-left: 4px; }
+.lab-items { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lab-items li { display: flex; align-items: center; gap: 5px; padding: 1px 10px 1px 4px; border-radius: 3px; font-size: 13px; }
+.lab-items li.hidden { background: #2c3338; color: #8c8f94; }
+.lab-items li.hidden .mk { background: #50575e; color: #fff; }
+.lab-items .mk { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 2px; font-size: 11px; font-weight: bold; }
+.lab-items li.ng { background: #3c2226; }
+.lab-items li.ng .mk { background: #d63638; color: #fff; }
+.lab-items li.ok { background: #1f3527; }
+.lab-items li.ok .mk { background: #00a32a; color: #fff; }
+.lab-toggle { margin-left: auto; padding: 4px 12px; font: inherit; font-size: 13px; color: #f0f0f1; background: transparent; border: 1px solid #8c8f94; border-radius: 3px; cursor: pointer; }
+.lab-toggle:hover { background: #2c3338; }
+.lab-notice { padding: 8px 16px; background: #d63638; color: #fff; font-weight: bold; }
+
+.lab-panel { background: #f0f0f1; border-bottom: 1px solid #c3c4c7; }
+.lab-inner { max-width: 1240px; margin: 0 auto; padding: 10px 16px 8px; }
+.lab-tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px; border-bottom: 1px solid #c3c4c7; }
+.lab-tab { font: inherit; font-size: 13px; padding: 6px 14px; margin-bottom: -1px; color: #50575e; background: #dcdcde; border: 1px solid #c3c4c7; border-bottom: 0; cursor: pointer; }
+.lab-tab:hover { background: #e8e8e9; }
+.lab-tab[aria-selected="true"] { background: #fff; color: #1d2327; font-weight: bold; padding-bottom: 7px; }
+.lab-flow { margin-left: auto; padding: 0 2px 6px; font-size: 12px; color: #646970; }
+.lab-clear { margin: 10px 0 0; padding: 8px 12px; background: #edfaef; border-left: 4px solid #00a32a; color: #1e4620; }
+.lab-body { display: grid; gap: 8px 28px; background: #fff; border: 1px solid #c3c4c7; border-top: 0; padding: 12px 16px; }
+@media (min-width: 760px) { .lab-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.lab-body h3 { margin: 0 0 2px; font-size: 16px; }
+.lab-state { display: flex; gap: 12px; margin: 0 0 6px; font-size: 12px; color: #8c8f94; }
+.lab-state .y { color: #00802b; font-weight: bold; }
+.lab-body ol, .lab-body ul { margin: 0; padding-left: 1.3em; }
+.lab-body li { margin: 3px 0; }
+.lab-sub { display: block; color: #646970; font-size: 12px; }
+.lab-body details { border-bottom: 1px solid #dcdcde; padding: 4px 0; }
+.lab-body summary { cursor: pointer; color: #2271b1; }
+.lab-body details p { margin: 4px 0; }
+.lab-lbl { font-size: 12px; color: #646970; }
+.lab-code { margin: 2px 0 6px; padding: 8px 10px; background: #1d2327; color: #f0f0f1; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-del { padding: 6px 10px; background: #fcf0f1; color: #8a2424; }
+.lab-foot { margin: 10px 0 0; font-size: 12px; color: #646970; text-align: right; }
+.lab-foot button { font: inherit; font-size: 12px; background: none; border: 1px solid #c3c4c7; border-radius: 3px; padding: 1px 8px; cursor: pointer; color: #50575e; }
+.lab-btn { font: inherit; font-size: 13px; margin-top: 6px; padding: 6px 14px; color: #fff; background: #2271b1; border: 0; border-radius: 3px; cursor: pointer; }
+.lab-log { margin-top: 8px; font-size: 13px; color: #1d2327; white-space: pre-wrap; }
+
+/* ---------- 部員ランキング（会員ページ） ---------- */
+.rank { width: 100%; border-collapse: collapse; font-size: 15px; }
+.rank th, .rank td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+.rank th { background: var(--bg-gray); }
+.rank td.num { text-align: right; font-variant-numeric: tabular-nums; }
